@@ -1,0 +1,16 @@
+id: permissions-policy-missing
+scan: passive
+on: page
+name: Permissions-Policy is missing
+check: A Permissions-Policy is set
+severity: info
+confidence: confirmed
+why: >-
+  This header switches off browser features such as the camera, microphone or location for the page and for
+  everything embedded in it. It limits the damage a compromised script can do.
+fix: 'Send for example "Permissions-Policy: camera=(), microphone=(), geolocation=()" and list what you do use.'
+reference: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Permissions-Policy
+matchers:
+  - part: header.permissions-policy
+    exists: false
+evidence: 'Permissions-Policy: {{header.permissions-policy}}'

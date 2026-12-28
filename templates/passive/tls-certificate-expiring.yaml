@@ -1,0 +1,19 @@
+id: tls-certificate-expiring
+scan: passive
+on: tls
+name: The TLS certificate expires soon
+check: The TLS certificate is not about to expire
+severity: low
+confidence: confirmed
+why: >-
+  Certificates are normally renewed about 30 days before they expire. One this close to its end suggests that
+  automatic renewal is not working.
+fix: Check that automatic renewal runs, and renew the certificate before it expires.
+reference: https://letsencrypt.org/docs/integration-guide/
+matchers:
+  - part: days-left
+    below: 14
+  # Short-lived certificates are always close to their end, so they are left out.
+  - part: lifetime-days
+    above: 45
+evidence: 'Certificate from {{issuer}} expires on {{valid-to}}, in {{days-left}} days'

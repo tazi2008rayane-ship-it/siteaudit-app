@@ -1,0 +1,18 @@
+id: http-no-redirect
+scan: passive
+on: http
+name: HTTP does not redirect to HTTPS
+check: Plain HTTP is redirected to HTTPS
+severity: medium
+confidence: confirmed
+why: >-
+  Visitors who type the address or follow an old link stay on an unencrypted connection, where others can
+  read or change the traffic.
+fix: Answer every HTTP request with a 301 redirect to the same path on https://.
+reference: https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Redirections
+matchers:
+  - part: answered
+    is: true
+  - part: upgrades
+    is: false
+evidence: 'Plain HTTP answered with status {{status}} and did not lead to HTTPS'

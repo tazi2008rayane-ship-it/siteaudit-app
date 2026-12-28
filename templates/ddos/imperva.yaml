@@ -1,0 +1,15 @@
+id: imperva
+scan: ddos
+on: response
+group: protection
+name: Imperva
+match: any
+matchers:
+  - part: header.x-iinfo
+    exists: true
+  - part: header.x-cdn
+    regex: ['Imperva|Incapsula']
+    ignore-case: true
+  - part: header.set-cookie
+    regex: ['^(?:visid_incap|incap_ses)_']
+evidence: Responses pass through Imperva

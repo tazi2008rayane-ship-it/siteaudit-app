@@ -1,0 +1,22 @@
+id: directory-listing
+scan: active
+on: directory
+name: Directory listing is enabled
+check: Folders do not list their files
+severity: medium
+confidence: confirmed
+why: Anyone can browse the folder and find files that were never meant to be public, such as backups.
+fix: >-
+  Switch the listing off, for example "Options -Indexes" in Apache or "autoindex off" in nginx.
+reference: https://owasp.org/projects/web-security-testing-guide
+matchers:
+  - part: status
+    is: 200
+  - part: body
+    regex:
+      - '<title>\s*Index of /[^<]{0,80}</title>'
+      - '<title>\s*Directory listing for /[^<]{0,80}</title>'
+      - '<title>\s*listing directory /[^<]{0,80}</title>'
+      - '\[To Parent Directory\]'
+    ignore-case: true
+evidence: 'The server listed the folder: {{match}}'

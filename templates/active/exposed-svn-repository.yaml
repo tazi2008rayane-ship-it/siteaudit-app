@@ -1,0 +1,19 @@
+id: exposed-svn-repository
+scan: active
+on: path
+name: Subversion data is public
+check: Subversion data is not public
+severity: high
+confidence: confirmed
+why: The .svn folder contains the source code of the site and lets anyone download it.
+fix: Block every path that contains /.svn in the server settings, or deploy without the folder.
+paths: [/.svn/wc.db]
+headers:
+  Range: bytes=0-1023
+max-bytes: 1024
+matchers:
+  - part: status
+    in: [200, 206]
+  - part: bytes
+    regex: ['^53514c69746520666f726d6174203300'] # "SQLite format 3"
+evidence: The file is a Subversion working copy database

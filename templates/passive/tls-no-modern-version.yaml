@@ -1,0 +1,14 @@
+id: tls-no-modern-version
+scan: passive
+on: tls
+name: The server does not support modern TLS
+check: The server supports TLS 1.2 or newer
+severity: high
+confidence: confirmed
+why: Current browsers refuse connections older than TLS 1.2, and the older versions have known weaknesses.
+fix: Update the web server software and enable TLS 1.2 and TLS 1.3.
+reference: https://ssl-config.mozilla.org/
+matchers:
+  - part: protocol
+    in: [SSLv3, TLSv1, TLSv1.1]
+evidence: 'The newest version the server offers is {{protocol}}'

@@ -1,0 +1,22 @@
+id: sri-missing
+scan: passive
+on: resource
+name: External script without Subresource Integrity
+check: External scripts use Subresource Integrity
+severity: low
+confidence: confirmed
+why: >-
+  If the other site is hacked, its changed script runs on your pages. An integrity hash makes the browser refuse
+  a file that is not the one you chose.
+fix: >-
+  Add integrity and crossorigin attributes to the script tag, or host the file yourself. Scripts that change
+  without notice, such as analytics, cannot use a hash, so load only those you trust.
+reference: https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Subresource_Integrity
+matchers:
+  - part: tag
+    is: script
+  - part: external
+    is: true
+  - part: integrity
+    is: false
+evidence: 'Script without an integrity hash: {{src}}'

@@ -1,0 +1,19 @@
+id: exposed-ds-store
+scan: active
+on: path
+name: macOS folder file is public
+check: No .DS_Store file is public
+severity: low
+confidence: confirmed
+why: The file lists the names of files and folders, which can point to things that are not linked anywhere.
+fix: Delete .DS_Store files from the server and leave them out of deployments.
+paths: [/.DS_Store]
+headers:
+  Range: bytes=0-63
+max-bytes: 1024
+matchers:
+  - part: status
+    in: [200, 206]
+  - part: bytes
+    regex: ['^0000000142756431'] # "Bud1"
+evidence: The file is a macOS folder index

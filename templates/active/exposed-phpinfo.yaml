@@ -1,0 +1,21 @@
+id: exposed-phpinfo
+scan: active
+on: path
+name: PHP information page is public
+check: No PHP information page is public under a common name
+severity: medium
+confidence: confirmed
+why: The page lists versions, paths, modules and environment variables, which can include passwords.
+fix: Delete the file.
+reference: https://www.php.net/manual/en/function.phpinfo.php
+paths: [/phpinfo.php, /info.php]
+max-bytes: 65536
+matchers:
+  - part: status
+    is: 200
+  - part: body
+    regex: ['<title>(?:PHP [\d.]+ - )?phpinfo\(\)</title>']
+    ignore-case: true
+  - part: body
+    regex: ['PHP Version [\d.]+']
+evidence: '{{match}}'

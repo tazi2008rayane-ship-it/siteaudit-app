@@ -1,0 +1,9 @@
+id: response-time
+scan: ddos
+on: timing
+group: response-time
+name: Quick answers
+matchers:
+  - part: median-ms
+    below: 1000
+evidence: 'Median of {{median-ms}} ms over {{samples}} responses'

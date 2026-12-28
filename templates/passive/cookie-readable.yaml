@@ -1,0 +1,21 @@
+id: cookie-readable
+scan: passive
+on: cookie
+name: Cookie without the HttpOnly flag
+check: Other cookies use the HttpOnly flag
+severity: info
+confidence: confirmed
+why: >-
+  Scripts on the page can read this cookie. That is fine for preferences and analytics, but not for anything
+  private.
+fix: Add the HttpOnly attribute unless your own scripts need to read the cookie.
+reference: https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies
+matchers:
+  - part: session
+    is: false
+  # Tokens against cross-site request forgery are read by scripts on purpose.
+  - part: csrf
+    is: false
+  - part: http-only
+    is: false
+evidence: 'Cookie "{{name}}" has no HttpOnly flag'

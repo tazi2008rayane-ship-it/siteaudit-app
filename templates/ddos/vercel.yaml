@@ -1,0 +1,13 @@
+id: vercel
+scan: ddos
+on: response
+group: protection
+name: Vercel
+match: any
+matchers:
+  - part: header.x-vercel-id
+    exists: true
+  - part: header.server
+    regex: ['^Vercel']
+    ignore-case: true
+evidence: Responses pass through Vercel's network

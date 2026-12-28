@@ -1,0 +1,14 @@
+id: form-over-http
+scan: passive
+on: form
+name: A form sends its data over HTTP
+check: Forms send their data over HTTPS
+severity: high
+confidence: confirmed
+why: Everything typed into the form travels unencrypted and can be read or changed on the way.
+fix: Point the form's action to an https:// address, and serve the page itself over HTTPS.
+reference: https://developer.mozilla.org/en-US/docs/Web/Security/Practical_implementation_guides/TLS
+matchers:
+  - part: scheme
+    is: http
+evidence: 'The form submits to {{action}}'

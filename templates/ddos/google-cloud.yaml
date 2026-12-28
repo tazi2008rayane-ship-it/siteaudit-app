@@ -1,0 +1,10 @@
+id: google-cloud
+scan: ddos
+on: response
+group: protection
+name: Google Cloud load balancer
+match: any
+matchers:
+  - part: header.via
+    regex: ['\b1\.1 google\b']
+evidence: Responses pass through a Google Cloud load balancer

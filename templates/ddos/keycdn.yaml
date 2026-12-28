@@ -1,0 +1,11 @@
+id: keycdn
+scan: ddos
+on: response
+group: protection
+name: KeyCDN
+match: any
+matchers:
+  - part: header.server
+    regex: ['^keycdn']
+    ignore-case: true
+evidence: Responses pass through KeyCDN

@@ -1,0 +1,36 @@
+id: sql-error
+scan: active
+on: parameter
+name: Possible SQL injection, a quote causes a database error
+check: A quote in a parameter does not cause a database error
+severity: critical
+confidence: possible
+why: >-
+  One added quote broke a database query, so input probably reaches the query unprotected. An attacker may be
+  able to read or change the database.
+fix: >-
+  Use prepared statements with bound parameters for every query, and hide database errors from visitors.
+reference: https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html
+value: "{{original}}'"
+matchers:
+  - part: body
+    # The same message in the normal response does not count.
+    new: true
+    ignore-case: true
+    regex:
+      - 'You have an error in your SQL syntax'
+      - '(?:mysqli?|PDO)[\w:]*Exception\b[^\n<]{0,80}'
+      - 'Warning[^\n]{0,40}\b(?:mysqli?|pg|sqlite|oci|odbc|mssql|sqlsrv)_\w+\('
+      - 'unterminated quoted string at or near'
+      - 'PostgreSQL[^\n]{0,60}ERROR'
+      - 'PG::SyntaxError'
+      - 'org\.postgresql\.util\.PSQLException'
+      - 'SQLite3?::(?:SQLException|query)|sqlite3\.OperationalError|SQLITE_ERROR'
+      - 'near "[^"\n]{0,40}": syntax error|unrecognized token: "'
+      - 'Unclosed quotation mark after the character string'
+      - 'System\.Data\.SqlClient\.SqlException|Microsoft OLE DB Provider for (?:SQL Server|ODBC Drivers)'
+      - '\bORA-\d{5}\b'
+      - 'SQLSTATE\[\w{5}\]'
+      - 'com\.mysql\.(?:cj\.)?jdbc|java\.sql\.SQL\w*Exception'
+      - 'psycopg2?\.errors\.|sqlalchemy\.exc\.\w+Error|django\.db\.utils\.\w+Error'
+evidence: 'Parameter "{{parameter}}" with an added quote returned: {{match}}'

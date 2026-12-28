@@ -1,0 +1,10 @@
+id: compression
+scan: ddos
+on: response
+group: compression
+name: Compression
+matchers:
+  - part: header.content-encoding
+    regex: ['\b(?:gzip|br|zstd|deflate)\b']
+    ignore-case: true
+evidence: 'Content-Encoding: {{match}}'

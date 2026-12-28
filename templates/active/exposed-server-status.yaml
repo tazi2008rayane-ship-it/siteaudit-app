@@ -1,0 +1,18 @@
+id: exposed-server-status
+scan: active
+on: path
+name: Apache server status is public
+check: The Apache server status page is not public
+severity: medium
+confidence: confirmed
+why: The page shows the addresses of current visitors and the pages they open, including private links.
+fix: Limit /server-status to your own address with "Require local" or "Require ip".
+reference: https://httpd.apache.org/docs/2.4/mod/mod_status.html
+paths: [/server-status]
+max-bytes: 16384
+matchers:
+  - part: status
+    is: 200
+  - part: body
+    words: [Apache Server Status for]
+evidence: The page shows live server status

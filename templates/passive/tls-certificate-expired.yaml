@@ -1,0 +1,14 @@
+id: tls-certificate-expired
+scan: passive
+on: tls
+name: The TLS certificate has expired
+check: The TLS certificate has not expired
+severity: high
+confidence: confirmed
+why: Browsers block the site with a warning, and the connection can no longer be trusted.
+fix: Renew the certificate now and set up automatic renewal so that it cannot happen again.
+reference: https://letsencrypt.org/docs/integration-guide/
+matchers:
+  - part: expired
+    is: true
+evidence: 'Certificate from {{issuer}} expired on {{valid-to}}'

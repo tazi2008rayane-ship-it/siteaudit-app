@@ -1,0 +1,29 @@
+{
+  "name": "siteaudit",
+  "version": "1.0.0",
+  "description": "Website security scanner: passive checks for any public site, active checks for sites you can prove you control.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "build": "node scripts/build.ts",
+    "check": "tsc",
+    "demo": "node demo/server.ts",
+    "dev": "npx netlify-cli dev",
+    "test": "node --test \"test/*.test.ts\""
+  },
+  "dependencies": {
+    "@netlify/blobs": "^11.1.15",
+    "htmlparser2": "^12.0.0",
+    "yaml": "^2.9.1"
+  },
+  "devDependencies": {
+    "@netlify/functions": "^7.1.1",
+    "@types/node": "^24.0.0",
+    "selfsigned": "^5.5.0",
+    "typescript": "^7.1.2"
+  }
+}

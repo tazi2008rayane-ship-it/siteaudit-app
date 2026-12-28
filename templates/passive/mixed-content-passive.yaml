@@ -1,0 +1,16 @@
+id: mixed-content-passive
+scan: passive
+on: resource
+name: Images or media are loaded over HTTP
+check: Images and media are loaded over HTTPS
+severity: low
+confidence: confirmed
+why: Others on the network can see and replace these files, and browsers mark or upgrade such pages.
+fix: Load the file over https://.
+reference: https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Mixed_content
+matchers:
+  - part: mixed
+    is: true
+  - part: active
+    is: false
+evidence: 'The HTTPS page loads media ({{tag}}) from {{src}}'

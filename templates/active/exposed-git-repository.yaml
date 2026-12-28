@@ -1,0 +1,22 @@
+id: exposed-git-repository
+scan: active
+on: path
+name: Git repository is public
+check: The Git repository is not public
+severity: high
+confidence: confirmed
+why: >-
+  With the .git folder, anyone can rebuild the complete source code and its history, including passwords that
+  were removed later.
+fix: >-
+  Block every path that contains /.git in the server settings, or deploy without the folder. Replace any secret
+  that was ever committed.
+reference: https://owasp.org/projects/web-security-testing-guide
+paths: [/.git/HEAD]
+max-bytes: 1024
+matchers:
+  - part: status
+    is: 200
+  - part: body
+    regex: ['^ref: refs/heads/\S+\s*$', '^[0-9a-f]{40}\s*$']
+evidence: '/.git/HEAD contains: {{match}}'

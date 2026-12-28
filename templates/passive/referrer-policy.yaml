@@ -1,0 +1,20 @@
+id: referrer-policy
+scan: passive
+on: page
+name: Referrer-Policy is missing or too open
+check: A safe Referrer-Policy is set
+severity: low
+confidence: confirmed
+why: >-
+  Links to other sites can pass on the full address of the page a visitor came from, including private values
+  in it. Current browsers have a safer default, older ones do not.
+fix: 'Send "Referrer-Policy: strict-origin-when-cross-origin" or a stricter value.'
+reference: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Referrer-Policy
+matchers:
+  - part: header.referrer-policy
+    # With several values the browser uses the last one it knows.
+    regex:
+      - '(?:^|,) *(?:no-referrer|same-origin|origin|strict-origin|origin-when-cross-origin|strict-origin-when-cross-origin)$'
+    ignore-case: true
+    not: true
+evidence: 'Referrer-Policy: {{header.referrer-policy}}'

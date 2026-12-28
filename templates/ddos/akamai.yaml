@@ -1,0 +1,13 @@
+id: akamai
+scan: ddos
+on: response
+group: protection
+name: Akamai
+match: any
+matchers:
+  - part: header.server
+    regex: ['^Akamai']
+    ignore-case: true
+  - part: headers
+    regex: ['^(?:x-)?akamai-[a-z-]{1,40}: ']
+evidence: Responses pass through Akamai

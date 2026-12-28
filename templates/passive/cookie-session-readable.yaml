@@ -1,0 +1,18 @@
+id: cookie-session-readable
+scan: passive
+on: cookie
+name: Session cookie can be read by scripts
+check: Session cookies use the HttpOnly flag
+severity: medium
+confidence: confirmed
+why: >-
+  The name suggests that this cookie keeps visitors signed in. Without HttpOnly, any injected script can read it
+  and take over the session.
+fix: Add the HttpOnly attribute. Scripts almost never need to read a session cookie.
+reference: https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies
+matchers:
+  - part: session
+    is: true
+  - part: http-only
+    is: false
+evidence: 'Cookie "{{name}}" has no HttpOnly flag'

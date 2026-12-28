@@ -1,0 +1,13 @@
+id: cloudflare
+scan: ddos
+on: response
+group: protection
+name: Cloudflare
+match: any
+matchers:
+  - part: header.cf-ray
+    exists: true
+  - part: header.server
+    regex: ['^cloudflare']
+    ignore-case: true
+evidence: Responses pass through Cloudflare

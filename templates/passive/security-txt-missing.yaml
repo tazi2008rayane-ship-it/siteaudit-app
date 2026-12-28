@@ -1,0 +1,23 @@
+id: security-txt-missing
+scan: passive
+on: security-txt
+name: No security.txt file
+check: A security.txt file tells researchers whom to contact
+severity: info
+confidence: confirmed
+why: >-
+  People who find a flaw look for this file to learn whom to tell. Without it, reports often get lost or are
+  published instead.
+fix: Publish /.well-known/security.txt with at least a Contact and an Expires line.
+reference: https://securitytxt.org/
+match: any
+matchers:
+  - part: status
+    is: 200
+    not: true
+  # Many sites answer every address with a normal page, so the content decides.
+  - part: body
+    regex: ['^[ \t]*contact:[ \t]*\S']
+    ignore-case: true
+    not: true
+evidence: '/.well-known/security.txt answered with status {{status}} and no valid Contact line'

@@ -1,0 +1,14 @@
+id: cookie-not-secure
+scan: passive
+on: cookie
+name: Cookie without the Secure flag
+check: Cookies use the Secure flag
+severity: medium
+confidence: confirmed
+why: The browser also sends this cookie over unencrypted HTTP, where others on the network can read it.
+fix: Add the Secure attribute to the cookie.
+reference: https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies
+matchers:
+  - part: secure
+    is: false
+evidence: 'Cookie "{{name}}" has no Secure flag'

@@ -1,0 +1,23 @@
+id: cors-any-origin
+scan: active
+on: crawled
+name: Any website can read private responses (CORS)
+check: Cross-origin access with credentials is limited to known origins
+severity: high
+confidence: confirmed
+why: >-
+  The server allows every origin and accepts cookies with the request. A malicious site can read this address
+  with the visitor's own session.
+fix: >-
+  Compare the Origin header with a fixed list of sites you trust. Never copy it into the response unchecked
+  together with Access-Control-Allow-Credentials.
+reference: https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS
+headers:
+  Origin: 'https://siteaudit-{{random}}.example'
+matchers:
+  - part: header.access-control-allow-origin
+    words: ['https://siteaudit-{{random}}.example']
+  - part: header.access-control-allow-credentials
+    regex: ['^true$']
+    ignore-case: true
+evidence: 'The server accepted the made-up origin {{header.access-control-allow-origin}} and lets it use the cookies of visitors'

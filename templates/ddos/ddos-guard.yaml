@@ -1,0 +1,11 @@
+id: ddos-guard
+scan: ddos
+on: response
+group: protection
+name: DDoS-Guard
+match: any
+matchers:
+  - part: header.server
+    regex: ['^ddos-guard']
+    ignore-case: true
+evidence: Responses pass through DDoS-Guard

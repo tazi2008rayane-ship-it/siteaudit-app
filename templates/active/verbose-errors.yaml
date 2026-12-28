@@ -1,0 +1,29 @@
+id: verbose-errors
+scan: active
+on: path
+name: Error pages reveal internal details
+check: Error pages do not reveal internal details
+severity: medium
+confidence: confirmed
+why: Stack traces and debug pages show file paths, code and versions, which makes other attacks easier.
+fix: >-
+  Switch off debug mode in production, show visitors a plain error page, and write the details to a private log.
+reference: https://community.owasp.org/Improper_Error_Handling
+# An address that does not exist, and one with broken percent-encoding.
+paths: ['/siteaudit-{{random}}', '/siteaudit-%ff']
+watch: true
+matchers:
+  # A normal page may show a stack trace on purpose, for example in a tutorial. An error page does not.
+  - part: status
+    above: 399
+  - part: body
+    regex:
+      - 'Traceback \(most recent call last\)'
+      - '(?:Fatal error|Parse error|Warning|Notice)(?:</b>)?: [^\n]{1,200}? in (?:<b>)?(?:/|[A-Z]:\\)[^\n<]{1,120}(?:</b>)? on line (?:<b>)?\d{1,6}'
+      - '\bat [\w$.<> \[\]]{1,80} \((?:/|[A-Z]:\\|file:|node:)[^\s)]{1,300}:\d{1,6}:\d{1,6}\)'
+      - '\bat (?:[\w$]{1,40}\.){2,8}[\w$<>]{1,40}\([\w$]{1,60}\.java:\d{1,6}\)'
+      - 'Server Error in ''[^'']{0,60}'' Application'
+      - 'You''re seeing this error because you have <code>DEBUG = True</code>'
+      - '<title>[^<]{0,120}(?:Werkzeug Debugger|Whoops! There was an error|Action Controller: Exception caught)'
+      - '[\w/.-]{1,60}\.rb:\d{1,6}:in [`''][\w<> #:]{1,60}'''
+evidence: '{{match}}'

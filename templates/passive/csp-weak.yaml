@@ -1,0 +1,23 @@
+id: csp-weak
+scan: passive
+on: page
+name: Content-Security-Policy allows unsafe scripts
+check: The Content-Security-Policy does not allow unsafe scripts
+severity: low
+confidence: confirmed
+why: >-
+  The policy exists, but 'unsafe-inline' without a nonce or hash, or a wildcard source, lets injected scripts
+  run anyway.
+fix: Remove 'unsafe-inline' and wildcards from script-src. Use nonces or hashes for inline scripts that you need.
+reference: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/script-src
+needs: csp
+matchers:
+  - part: csp
+    # script-src, or default-src when the policy has no script-src of its own
+    regex:
+      - '(?:script-src|default-src(?![\s\S]*script-src))(?=\s)[^;\n]*(?:''unsafe-inline''|\s\*(?=[\s;]|$)|\shttps?:(?=[\s;]|$)|\sdata:)'
+    ignore-case: true
+  - part: csp
+    words: ["'nonce-", "'sha256-", "'sha384-", "'sha512-", "'strict-dynamic'"]
+    not: true
+evidence: '{{match}}'

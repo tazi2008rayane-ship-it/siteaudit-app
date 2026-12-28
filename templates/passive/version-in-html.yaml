@@ -1,0 +1,19 @@
+id: version-in-html
+scan: passive
+on: page
+name: The page reveals software versions
+check: The page does not reveal software versions
+severity: low
+confidence: confirmed
+why: Attackers search for sites that run a version with a known flaw. This saves them the work.
+fix: Remove the generator tag and version comments, and keep the software up to date.
+reference: https://owasp.org/projects/web-security-testing-guide
+match: any
+matchers:
+  - part: generator
+    regex: ['^.{0,80}\d+\.\d+.{0,40}$']
+  - part: comments
+    regex:
+      - '\b(?:WordPress|Drupal|Joomla|TYPO3|Magento|PrestaShop|Shopware|Yoast SEO|WP Rocket|W3 Total Cache|WP Super Cache|Elementor|Django|Laravel|Symfony|Rails|Apache|nginx|PHP)\b[^\n]{0,30}?\bv?\d+\.\d+[\d.]*'
+    ignore-case: true
+evidence: '{{match}}'

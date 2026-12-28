@@ -1,0 +1,18 @@
+id: csp-missing
+scan: passive
+on: page
+name: Content-Security-Policy is missing
+check: A Content-Security-Policy is set
+severity: medium
+confidence: confirmed
+why: >-
+  A Content-Security-Policy tells the browser which scripts may run. Without one, a single injection flaw is
+  enough to run an attacker's code in your visitors' browsers.
+fix: >-
+  Add a Content-Security-Policy header. Start with Content-Security-Policy-Report-Only to see what would break,
+  then enforce it.
+reference: https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP
+matchers:
+  - part: csp
+    exists: false
+evidence: 'Content-Security-Policy: {{header.content-security-policy}}'

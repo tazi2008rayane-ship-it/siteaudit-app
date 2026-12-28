@@ -1,0 +1,16 @@
+id: php-errors-in-page
+scan: active
+on: crawled
+name: PHP errors are shown to visitors
+check: Pages do not show PHP errors
+severity: medium
+confidence: confirmed
+why: The message shows where files are stored and how the code works, which makes other attacks easier.
+fix: Set "display_errors = Off" in php.ini, log errors to a file instead, and fix the cause of this one.
+reference: https://www.php.net/manual/en/errorfunc.configuration.php#ini.display-errors
+watch: true
+matchers:
+  - part: body
+    # PHP prints exactly this HTML. An article that quotes an error would have it escaped.
+    regex: ['<b>(?:Fatal error|Parse error|Warning|Notice|Deprecated)</b>: {1,2}[^\n]{1,300}? in <b>[^<\n]{1,200}</b> on line <b>\d{1,6}</b>']
+evidence: '{{match}}'

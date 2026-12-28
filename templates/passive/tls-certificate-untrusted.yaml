@@ -1,0 +1,18 @@
+id: tls-certificate-untrusted
+scan: passive
+on: tls
+name: The TLS certificate is not trusted
+check: The TLS certificate is trusted and matches the hostname
+severity: high
+confidence: confirmed
+why: >-
+  Browsers show a full-page warning. Visitors who learn to click past it can no longer notice a real attack
+  on their connection.
+fix: >-
+  Install a certificate from a public authority that covers this exact hostname, together with its
+  intermediate certificates.
+reference: https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Transport_Layer_Security
+matchers:
+  - part: trusted
+    is: false
+evidence: 'Browsers refuse the certificate from {{issuer}}: {{problem}}'

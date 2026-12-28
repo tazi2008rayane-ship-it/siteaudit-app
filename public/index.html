@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SiteAudit: a security grade for your website</title>
+  <meta name="description" content="Check the security of a website you own. SiteAudit grades it from A to F and explains how to fix each problem.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header><a href="/">SiteAudit</a></header>
+
+  <main>
+    <section class="intro" aria-labelledby="title">
+      <h1 id="title">Get a security grade for your website</h1>
+      <p>SiteAudit asks for a few pages, as any visitor would, and grades what it finds from A to F. Every problem comes with the evidence and a way to fix it.</p>
+
+      <form id="passive-form">
+        <fieldset>
+          <label for="url">Website address</label>
+          <div class="row">
+            <input id="url" type="text" inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false" maxlength="2000" required aria-describedby="url-hint">
+            <button class="button">Start passive scan</button>
+          </div>
+          <p class="hint" id="url-hint">For example https://example.com</p>
+          <label class="consent"><input id="consent" type="checkbox" required> I own this site or have permission to test it</label>
+        </fieldset>
+        <div class="error" id="passive-error" role="alert"></div>
+      </form>
+      <noscript><p class="error">SiteAudit needs JavaScript to run a scan. Turn it on and load this page again.</p></noscript>
+    </section>
+
+    <section class="label" aria-labelledby="label-title">
+      <h2 id="label-title" tabindex="-1">How the grade works</h2>
+      <p id="label-text">Each kind of problem costs points. One confirmed critical problem always means an F.</p>
+      <div class="scale">
+        <ol role="list">
+          <li class="bar a"><b>A</b> 90 to 100</li>
+          <li class="bar b"><b>B</b> 75 to 89</li>
+          <li class="bar c"><b>C</b> 60 to 74</li>
+          <li class="bar d"><b>D</b> 40 to 59</li>
+          <li class="bar f"><b>F</b> under 40</li>
+        </ol>
+        <p class="marker" id="marker" aria-hidden="true" hidden><b id="marker-grade"></b> <span id="marker-score"></span></p>
+      </div>
+      <div id="label-result" hidden>
+        <dl class="counts" id="counts"></dl>
+        <p>DDoS readiness: <b id="rating"></b></p>
+        <a class="button" id="download" download>Download report</a>
+        <a id="to-active" href="#active">Unlock the active scan</a>
+      </div>
+    </section>
+
+    <div class="work">
+      <section id="progress" aria-labelledby="progress-title" hidden>
+        <h2 id="progress-title" tabindex="-1"></h2>
+        <div class="track" id="track" role="progressbar" aria-labelledby="progress-title" aria-valuemin="0" aria-valuemax="100"><div class="fill" id="fill"></div></div>
+        <p id="progress-status" role="status"></p>
+        <ol class="steps" id="steps" role="list"></ol>
+        <p class="hint">Keep this page open until the scan ends.</p>
+        <button class="plain" id="stop" type="button">Stop scan</button>
+      </section>
+
+      <section id="results" aria-label="Results" hidden>
+        <ul class="notes" id="notes" role="list"></ul>
+        <h2>Findings</h2>
+        <div id="findings"></div>
+        <h2>DDoS readiness</h2>
+        <div id="readiness"></div>
+        <h2>Checks</h2>
+        <details>
+          <summary><span id="passed-title"></span></summary>
+          <ul id="passed"></ul>
+        </details>
+        <details id="unfinished-details">
+          <summary><span id="unfinished-title"></span></summary>
+          <ul id="unfinished"></ul>
+        </details>
+        <p id="limits"></p>
+      </section>
+
+      <section id="active" aria-labelledby="active-title">
+        <h2 id="active-title">Active scan</h2>
+        <p>The active scan goes deeper. It follows links on one hostname and looks for exposed files, error pages that reveal too much, open CORS, possible XSS and possible SQL injection. It never submits forms, guesses passwords or changes anything.</p>
+        <details id="unlock">
+          <summary>Prove that the site is yours to unlock it</summary>
+          <form id="token-form">
+            <fieldset>
+              <label for="active-url">Website address to test</label>
+              <div class="row">
+                <input id="active-url" type="text" inputmode="url" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="2000" required>
+                <button class="plain">Get token</button>
+              </div>
+            </fieldset>
+            <div class="error" id="token-error" role="alert"></div>
+          </form>
+          <ol class="unlock-steps" id="unlock-steps" hidden>
+            <li>
+              <h3>Copy your token</h3>
+              <p class="code token" id="token"></p>
+              <p><button class="plain" id="copy" type="button">Copy token</button> <span class="hint" id="copy-status" role="status"></span></p>
+              <p>It works until <b id="token-expires"></b>, and only for <b id="token-host"></b>, not for its subdomains. A token you placed earlier in this browser also works until it expires.</p>
+            </li>
+            <li>
+              <h3>Put it in one of these two places</h3>
+              <p>A text file that contains only the token, at <span class="code" id="token-file"></span></p>
+              <p>Or a DNS TXT record with the token as its value, named <span class="code" id="token-record"></span></p>
+            </li>
+            <li>
+              <h3>Start the scan</h3>
+              <p>Leave the token in place until the scan ends. It is checked again before every batch of tests.</p>
+              <form id="active-form">
+                <fieldset>
+                  <label class="consent"><input id="active-consent" type="checkbox" required> I own this site or have permission to test it</label>
+                  <button class="button">Start active scan</button>
+                </fieldset>
+                <div class="error" id="active-error" role="alert"></div>
+              </form>
+            </li>
+          </ol>
+        </details>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <p>Only scan sites that you own or have permission to test. Testing other sites can be illegal.</p>
+    <p>Results stay available for 24 hours, only in the browser that started the scan. They are deleted within a day after that.</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,769 @@
+/* The page is built around an energy label: stepped arrow bars, and a black arrow that points at the grade. */
+:root {
+  --enamel: #dfe8ea;
+  --paper: #fff;
+  --ink: #000;
+  --soft: #3f5058;
+  --blue: #0a4b9c;
+  --blue-dark: #06336c;
+  --green: #007a3d;
+  --lime: #8cc63f;
+  --yellow: #ffd400;
+  --orange: #f58200;
+  --red: #c9101a;
+  --sky: #b4d2de;
+  --display: Bahnschrift, "DIN Alternate", sans-serif-condensed, "Arial Narrow", sans-serif;
+  --text: Verdana, "DejaVu Sans", Roboto, sans-serif;
+  --code: Consolas, Menlo, "Roboto Mono", monospace;
+  --point: 1rem;
+  --arrow: polygon(0 0, calc(100% - var(--point)) 0, 100% 50%, calc(100% - var(--point)) 100%, 0 100%);
+  color-scheme: light;
+  accent-color: var(--blue);
+}
+
+*,
+::before,
+::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  background: var(--enamel);
+  color: var(--ink);
+  font: 0.9375rem/1.6 var(--text);
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--display);
+  font-weight: 600;
+  line-height: 1.12;
+}
+
+h1 {
+  font-size: clamp(2.1rem, 1.5rem + 2.4vw, 3rem);
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: 1.75rem;
+}
+
+h3 {
+  font-size: 1.2rem;
+}
+
+a {
+  color: var(--blue);
+  text-underline-offset: 0.2em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+}
+
+/* Headings get focus only to move screen readers and the view there. */
+[tabindex="-1"]:focus {
+  outline: none;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.code {
+  font-family: var(--code);
+  overflow-wrap: anywhere;
+}
+
+.hint {
+  color: var(--soft);
+  font-size: 0.875rem;
+}
+
+/* Layout */
+
+header,
+main,
+footer {
+  max-width: 72rem;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 4vw, 2.5rem);
+}
+
+header {
+  padding-block: 1.25rem;
+}
+
+header a {
+  color: var(--ink);
+  font: 700 1.35rem/1 var(--display);
+  text-decoration: none;
+}
+
+main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 3rem;
+  padding-block: clamp(1rem, 4vw, 3rem) 4rem;
+}
+
+.intro,
+.work,
+.work > section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 1.25rem;
+}
+
+.work {
+  gap: 4rem;
+}
+
+.intro > p,
+.work p,
+.work li {
+  max-width: 68ch;
+}
+
+.intro > p {
+  font-size: 1.0625rem;
+}
+
+/* Once a scan has started, the introduction makes room for it. */
+main:has(#progress:not([hidden]), #results:not([hidden])) {
+  h1 {
+    font-size: 1.75rem;
+  }
+
+  .intro > p {
+    display: none;
+  }
+}
+
+@media (min-width: 60rem) {
+  main {
+    grid-template-columns: minmax(0, 1fr) 24rem;
+    grid-template-rows: auto 1fr;
+    column-gap: 4.5rem;
+    row-gap: 4rem;
+  }
+
+  .label {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    position: sticky;
+    top: 1.5rem;
+  }
+
+  .work {
+    grid-column: 1;
+  }
+}
+
+footer {
+  display: grid;
+  gap: 0.5rem;
+  padding-block: 1.5rem 3rem;
+  color: var(--soft);
+  font-size: 0.875rem;
+}
+
+/* Forms */
+
+form {
+  margin-top: 0.75rem;
+}
+
+fieldset {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+label {
+  font-weight: 700;
+}
+
+.consent {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  width: fit-content;
+  padding-block: 0.5rem;
+  font-weight: 400;
+  cursor: pointer;
+}
+
+.consent input {
+  flex: none;
+  width: 1.35rem;
+  height: 1.35rem;
+  margin: 0;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.row input {
+  flex: 1 1 16rem;
+  min-width: 0;
+  padding: 0.7rem 0.9rem;
+  border: 2px solid var(--ink);
+  border-radius: 4px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 1.0625rem;
+}
+
+.button,
+.plain {
+  font: 600 1.125rem/1.3 var(--display);
+  cursor: pointer;
+}
+
+/* The arrow is drawn behind the button, because clipping the button itself would also cut off its focus outline. */
+.button {
+  position: relative;
+  isolation: isolate;
+  display: inline-block;
+  justify-self: start;
+  padding: 0.75rem calc(var(--point) + 1.1rem) 0.75rem 1.25rem;
+  border: 0;
+  background: none;
+  color: var(--paper);
+  text-decoration: none;
+}
+
+.button::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--blue);
+  clip-path: var(--arrow);
+}
+
+.button:hover::before {
+  background: var(--blue-dark);
+}
+
+.plain {
+  justify-self: start;
+  padding: 0.6rem 1.1rem;
+  border: 2px solid var(--blue);
+  border-radius: 4px;
+  background: var(--paper);
+  color: var(--blue);
+}
+
+.plain:hover {
+  background: var(--blue);
+  color: var(--paper);
+}
+
+:disabled {
+  cursor: default;
+}
+
+.button:disabled::before,
+fieldset:disabled .button::before {
+  background: var(--soft);
+}
+
+.plain:disabled,
+fieldset:disabled .plain {
+  border-color: var(--soft);
+  background: var(--paper);
+  color: var(--soft);
+}
+
+.error:not(:empty) {
+  max-width: 68ch;
+  margin-top: 0.75rem;
+  padding: 0.9rem 1.1rem;
+  border: 2px solid var(--red);
+  border-radius: 4px;
+  background: var(--paper);
+  overflow-wrap: anywhere;
+}
+
+.error ul {
+  margin-top: 0.5rem;
+  padding-left: 1.25rem;
+}
+
+/* The label */
+
+.label {
+  display: grid;
+  gap: 1rem;
+  align-self: start;
+  padding: 1.5rem;
+  border: 5px solid var(--blue);
+  border-radius: 12px;
+  background: var(--paper);
+}
+
+.label h2 {
+  overflow-wrap: anywhere;
+}
+
+.scale {
+  --row: 2.75rem;
+  --step: 3.1rem;
+  position: relative;
+}
+
+.scale ol {
+  display: grid;
+  gap: calc(var(--step) - var(--row));
+  padding: 0;
+  list-style: none;
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  height: var(--row);
+  padding-left: 0.8rem;
+  clip-path: var(--arrow);
+  font-family: var(--display);
+  white-space: nowrap;
+}
+
+.bar b {
+  min-width: 1.1rem;
+  font-size: 1.7rem;
+  line-height: 1;
+}
+
+.a {
+  width: 40%;
+  background: var(--green);
+  color: var(--paper);
+}
+
+.b {
+  width: 47%;
+  background: var(--lime);
+}
+
+.c {
+  width: 54%;
+  background: var(--yellow);
+}
+
+.d {
+  width: 61%;
+  background: var(--orange);
+}
+
+.f {
+  width: 68%;
+  background: var(--red);
+  color: var(--paper);
+}
+
+.marker {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  width: 5.75rem;
+  height: var(--row);
+  padding-left: calc(var(--point) + 0.5rem);
+  background: var(--ink);
+  clip-path: polygon(var(--point) 0, 100% 0, 100% 100%, var(--point) 100%, 0 50%);
+  color: var(--paper);
+  font-family: var(--display);
+  transition: transform 900ms cubic-bezier(0.25, 0.8, 0.3, 1);
+}
+
+.marker b {
+  font-size: 1.9rem;
+  line-height: 1;
+}
+
+.marker[data-grade="B"] {
+  transform: translateY(var(--step));
+}
+
+.marker[data-grade="C"] {
+  transform: translateY(calc(2 * var(--step)));
+}
+
+.marker[data-grade="D"] {
+  transform: translateY(calc(3 * var(--step)));
+}
+
+.marker[data-grade="F"] {
+  transform: translateY(calc(4 * var(--step)));
+}
+
+#label-result {
+  display: grid;
+  gap: 1rem;
+  justify-items: start;
+}
+
+.counts {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.35rem;
+  width: 100%;
+  text-align: center;
+}
+
+.counts div {
+  display: flex;
+  flex-direction: column-reverse;
+  padding-block: 0.4rem 0.3rem;
+  border-radius: 4px;
+}
+
+.counts dt {
+  font: 0.875rem/1.3 var(--display);
+}
+
+.counts dd {
+  font: 600 1.6rem/1.1 var(--display);
+}
+
+.critical {
+  background: var(--red);
+  color: var(--paper);
+}
+
+.high {
+  background: var(--orange);
+}
+
+.medium {
+  background: var(--yellow);
+}
+
+.low {
+  background: var(--sky);
+}
+
+.info {
+  background: var(--enamel);
+}
+
+/* Progress */
+
+.track {
+  height: 1.75rem;
+  background: var(--paper);
+  clip-path: var(--arrow);
+}
+
+.fill {
+  min-width: calc(2 * var(--point));
+  height: 100%;
+  background: var(--blue);
+  clip-path: var(--arrow);
+  transition: width 400ms ease-out;
+}
+
+.steps {
+  display: grid;
+  gap: 0.35rem;
+  padding: 0;
+  list-style: none;
+}
+
+.steps li {
+  padding-left: 1.75rem;
+  color: var(--soft);
+}
+
+.steps li::before {
+  content: "" / "";
+  float: left;
+  width: 1.1rem;
+  height: 0.9rem;
+  margin: 0.3rem 0 0 -1.75rem;
+  border: 2px solid var(--soft);
+  border-radius: 3px;
+}
+
+.steps .done,
+.steps .running {
+  color: var(--ink);
+}
+
+.steps .done::before {
+  border-color: var(--green);
+  background: var(--green);
+}
+
+.steps .running {
+  font-weight: 700;
+}
+
+.steps .running::before {
+  --point: 0.5rem;
+  border: 0;
+  border-radius: 0;
+  background: var(--blue);
+  clip-path: var(--arrow);
+}
+
+/* Results */
+
+#results > h2:not(:first-of-type) {
+  margin-top: 1.75rem;
+}
+
+.notes {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.notes:empty {
+  display: none;
+}
+
+.notes li {
+  max-width: none;
+  padding: 0.9rem 1.1rem;
+  border: 2px solid var(--ink);
+  border-radius: 4px;
+  background: var(--paper);
+  overflow-wrap: anywhere;
+}
+
+#readiness {
+  display: grid;
+  gap: 0.75rem;
+}
+
+#readiness h3 {
+  margin-top: 0.5rem;
+}
+
+.rating {
+  font: 600 1.35rem/1.2 var(--display);
+}
+
+.work ul:not([class]) {
+  padding-left: 1.25rem;
+}
+
+.work li + li {
+  margin-top: 0.35rem;
+}
+
+/* Severity headings continue the scale: the more severe, the longer the bar. */
+.group {
+  margin: 1.5rem 0 0.35rem;
+  padding: 0.5rem calc(var(--point) + 0.75rem) 0.5rem 1rem;
+  clip-path: var(--arrow);
+}
+
+.group:first-child {
+  margin-top: 0;
+}
+
+.group.critical {
+  width: 100%;
+}
+
+.group.high {
+  width: 86%;
+}
+
+.group.medium {
+  width: 72%;
+}
+
+.group.low {
+  width: 58%;
+}
+
+.group.info {
+  width: 44%;
+  background: var(--paper);
+}
+
+.work details {
+  border-radius: 4px;
+  background: var(--paper);
+}
+
+.work details + details {
+  margin-top: 3px;
+}
+
+#results > details + details {
+  margin-top: calc(3px - 1.25rem);
+}
+
+.work summary {
+  display: flex;
+  gap: 0.75rem;
+  align-items: baseline;
+  padding: 0.85rem 1.1rem;
+  border-radius: 4px;
+  font: 600 1.125rem/1.35 var(--display);
+  cursor: pointer;
+}
+
+.work summary::-webkit-details-marker {
+  display: none;
+}
+
+.work summary::before {
+  --point: 0.55rem;
+  content: "" / "";
+  flex: none;
+  width: 0.8rem;
+  height: 0.8rem;
+  background: var(--blue);
+  clip-path: var(--arrow);
+}
+
+.work details[open] > summary::before {
+  rotate: 90deg;
+}
+
+.work summary:hover {
+  color: var(--blue);
+}
+
+.confidence {
+  margin-left: auto;
+  color: var(--soft);
+  font-weight: 400;
+}
+
+.work details > :not(summary) {
+  padding: 0.25rem 1.1rem 1.25rem 2.65rem;
+}
+
+details dl {
+  display: grid;
+  gap: 0.25rem;
+}
+
+details dt {
+  font-weight: 700;
+}
+
+details dd + dt {
+  margin-top: 0.75rem;
+}
+
+details dd p {
+  margin-top: 0.25rem;
+}
+
+.places {
+  padding: 0;
+  list-style: none;
+  overflow-wrap: anywhere;
+}
+
+.places .code {
+  display: block;
+  padding: 0.35rem 0.6rem;
+  background: var(--enamel);
+}
+
+/* Unlocking the active scan */
+
+#unlock > form {
+  margin: 0;
+}
+
+.unlock-steps {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.work .unlock-steps > li {
+  max-width: none;
+  margin: 0;
+  padding-left: 0.35rem;
+}
+
+.unlock-steps > li::marker {
+  font: 600 1.2rem var(--display);
+}
+
+.unlock-steps p {
+  margin-top: 0.5rem;
+}
+
+.token {
+  padding: 0.6rem 0.8rem;
+  background: var(--enamel);
+}
+
+@media (max-width: 24rem) {
+  .label {
+    padding: 1rem;
+  }
+
+  .bar {
+    gap: 0.25rem;
+    padding-left: 0.5rem;
+    font-size: 0.75rem;
+  }
+
+  .counts dt {
+    font-size: 0.75rem;
+  }
+
+  .marker {
+    gap: 0.25rem;
+    width: 4.6rem;
+    padding-left: calc(var(--point) + 0.25rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before {
+    transition: none !important;
+  }
+}

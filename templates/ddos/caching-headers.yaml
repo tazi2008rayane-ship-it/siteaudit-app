@@ -1,0 +1,17 @@
+id: caching-headers
+scan: ddos
+on: response
+group: caching
+name: Caching headers
+matchers:
+  - part: status
+    is: 200
+  - part: header.cache-control
+    regex: ['(?:s-maxage|max-age)=0{0,3}[1-9]']
+    ignore-case: true
+  # A cache that serves many visitors may not store these.
+  - part: header.cache-control
+    regex: ['no-store|no-cache|private']
+    ignore-case: true
+    not: true
+evidence: 'Cache-Control: {{header.cache-control}}'

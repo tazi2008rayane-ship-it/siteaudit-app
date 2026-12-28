@@ -1,0 +1,12 @@
+id: fastly
+scan: ddos
+on: response
+group: protection
+name: Fastly
+match: any
+matchers:
+  - part: header.x-fastly-request-id
+    exists: true
+  - part: header.x-served-by
+    regex: ['^cache-[a-z]']
+evidence: Responses pass through Fastly

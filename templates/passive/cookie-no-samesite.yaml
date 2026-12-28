@@ -1,0 +1,17 @@
+id: cookie-no-samesite
+scan: passive
+on: cookie
+name: Cookie without the SameSite attribute
+check: Cookies set the SameSite attribute
+severity: low
+confidence: confirmed
+why: >-
+  SameSite decides whether other sites can trigger requests that carry this cookie, which is how cross-site
+  request forgery works. Browsers do not all use the same default.
+fix: Add SameSite=Lax, or SameSite=Strict where possible. Use SameSite=None only for cookies other sites need.
+reference: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie#samesitesamesite-value
+matchers:
+  - part: same-site
+    in: [strict, lax, none]
+    not: true
+evidence: 'Cookie "{{name}}" has no valid SameSite attribute'

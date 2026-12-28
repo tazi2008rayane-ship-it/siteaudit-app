@@ -1,0 +1,18 @@
+id: https-unavailable
+scan: passive
+on: tls
+name: The site is not available over HTTPS
+check: The site is available over HTTPS
+severity: high
+confidence: confirmed
+why: >-
+  Without HTTPS, everyone on the same network can read and change what visitors see and send,
+  including passwords.
+fix: >-
+  Install a TLS certificate and serve the site on port 443. Let's Encrypt certificates are free, and most
+  hosts can enable them with one setting.
+reference: https://letsencrypt.org/getting-started/
+matchers:
+  - part: available
+    is: false
+evidence: 'No TLS connection on port 443: {{problem}}'

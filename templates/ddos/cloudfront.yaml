@@ -1,0 +1,12 @@
+id: cloudfront
+scan: ddos
+on: response
+group: protection
+name: Amazon CloudFront
+match: any
+matchers:
+  - part: header.x-amz-cf-id
+    exists: true
+  - part: header.via
+    words: ['(CloudFront)']
+evidence: Responses pass through Amazon CloudFront

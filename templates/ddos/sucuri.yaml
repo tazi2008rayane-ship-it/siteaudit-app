@@ -1,0 +1,13 @@
+id: sucuri
+scan: ddos
+on: response
+group: protection
+name: Sucuri
+match: any
+matchers:
+  - part: header.x-sucuri-id
+    exists: true
+  - part: header.server
+    regex: ['^Sucuri']
+    ignore-case: true
+evidence: Responses pass through Sucuri

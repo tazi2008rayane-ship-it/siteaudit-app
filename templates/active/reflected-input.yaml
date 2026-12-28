@@ -1,0 +1,22 @@
+id: reflected-input
+scan: active
+on: parameter
+name: Possible XSS, input is returned without escaping
+check: Input from the address is escaped when it is shown
+severity: high
+confidence: possible
+why: >-
+  Text from the address appears in the page with its HTML characters intact. If the browser runs it, a prepared
+  link can act in the visitor's name (cross-site scripting).
+fix: >-
+  Escape every value for the place where it is printed. Most template engines do this by default, so look for
+  output marked as raw or safe. Confirm by hand, since the scanner does not run scripts.
+reference: https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html
+# An unknown tag that does nothing. It only shows whether < > and " come back unchanged.
+value: '{{original}}{{marker}}"<{{marker}}>'
+matchers:
+  - part: html
+    is: true
+  - part: body
+    words: ['{{marker}}"<{{marker}}>', '<{{marker}}>']
+evidence: 'Parameter "{{parameter}}" came back as {{match}}'

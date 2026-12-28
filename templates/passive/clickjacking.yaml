@@ -1,0 +1,24 @@
+id: clickjacking
+scan: passive
+on: page
+name: Other sites can show this page in a frame
+check: The page is protected against clickjacking
+severity: medium
+confidence: confirmed
+why: >-
+  Another site can load this page invisibly on top of its own and trick visitors into clicking buttons here
+  without knowing it (clickjacking).
+fix: >-
+  Send "Content-Security-Policy: frame-ancestors 'self'" or, for old browsers, "X-Frame-Options: SAMEORIGIN".
+  A frame-ancestors rule in a meta tag has no effect.
+reference: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/frame-ancestors
+matchers:
+  - part: header.content-security-policy
+    regex: ['frame-ancestors\s+(?!(?:\*|https?:)(?:[\s;]|$))[^\s;]']
+    ignore-case: true
+    not: true
+  - part: header.x-frame-options
+    regex: ['^(?:deny|sameorigin) *(?:,|$)']
+    ignore-case: true
+    not: true
+evidence: 'X-Frame-Options: {{header.x-frame-options}}, and no frame-ancestors that limits it'

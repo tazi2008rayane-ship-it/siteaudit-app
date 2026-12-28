@@ -1,0 +1,18 @@
+id: hsts-missing
+scan: passive
+on: page
+name: Strict-Transport-Security is missing
+check: Strict-Transport-Security (HSTS) is set
+severity: medium
+confidence: confirmed
+why: >-
+  Without HSTS, a visitor's first request can go over plain HTTP. An attacker on the same network can catch it
+  and keep the visitor on an unencrypted copy of the site.
+fix: >-
+  Send "Strict-Transport-Security: max-age=31536000; includeSubDomains" on every HTTPS response, once all
+  subdomains work over HTTPS.
+reference: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Strict-Transport-Security
+matchers:
+  - part: header.strict-transport-security
+    exists: false
+evidence: 'Strict-Transport-Security: {{header.strict-transport-security}}'

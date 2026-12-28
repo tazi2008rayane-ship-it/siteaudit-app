@@ -1,0 +1,13 @@
+id: bunny
+scan: ddos
+on: response
+group: protection
+name: Bunny
+match: any
+matchers:
+  - part: header.cdn-pullzone
+    exists: true
+  - part: header.server
+    regex: ['^BunnyCDN']
+    ignore-case: true
+evidence: Responses pass through Bunny

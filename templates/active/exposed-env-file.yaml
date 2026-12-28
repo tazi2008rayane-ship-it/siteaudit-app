@@ -1,0 +1,25 @@
+id: exposed-env-file
+scan: active
+on: path
+name: Environment file is public
+check: Environment files are not public
+severity: critical
+confidence: confirmed
+why: >-
+  These files hold database passwords, API keys and other secrets. Anyone can download this one and use what
+  it contains.
+fix: >-
+  Move the file outside the web root or block it in the server settings. Then replace every password and key in
+  it, because others may already have read them.
+reference: https://owasp.org/projects/web-security-testing-guide
+paths: [/.env, /.env.local, /.env.production, /.env.bak]
+max-bytes: 65536
+matchers:
+  - part: status
+    is: 200
+  - part: html
+    is: false
+  - part: body
+    # Only the names are shown. The values stay out of the report.
+    regex: ['^(?:export )?(?<show>[A-Z][A-Z0-9_]{2,60})[ \t]*=[ \t]*\S']
+evidence: 'Variables found (values hidden): {{match}}'

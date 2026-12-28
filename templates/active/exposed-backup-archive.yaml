@@ -1,0 +1,21 @@
+id: exposed-backup-archive
+scan: active
+on: path
+name: Backup archive is public
+check: No backup archive is public under a common name
+severity: critical
+confidence: confirmed
+why: A backup usually contains the whole site, with its source code, settings and customer data.
+fix: Delete the archive from the web server, store backups elsewhere, and replace the secrets it contains.
+reference: https://owasp.org/projects/web-security-testing-guide
+paths: [/backup.zip, /backup.tar.gz, /site.zip, /www.zip, '/{{host}}.zip']
+# Only the first bytes are requested. They are enough to recognise an archive.
+headers:
+  Range: bytes=0-1023
+max-bytes: 1024
+matchers:
+  - part: status
+    in: [200, 206]
+  - part: bytes
+    regex: ['^504b0304', '^1f8b08', '^526172211a07', '^377abcaf271c'] # zip, gzip, rar, 7z
+evidence: The first bytes are those of an archive file

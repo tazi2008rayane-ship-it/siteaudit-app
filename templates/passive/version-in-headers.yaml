@@ -1,0 +1,18 @@
+id: version-in-headers
+scan: passive
+on: page
+name: Headers reveal software versions
+check: Headers do not reveal software versions
+severity: low
+confidence: confirmed
+why: Attackers search for sites that run a version with a known flaw. This saves them the work.
+fix: >-
+  Hide the version in the server settings, for example "server_tokens off" in nginx, "ServerTokens Prod" in
+  Apache or "expose_php = Off" in PHP. Keep the software up to date in any case.
+reference: https://owasp.org/projects/secure-headers-project
+matchers:
+  - part: headers
+    regex:
+      - '^(?<show>(?:server|x-powered-by|x-aspnet-version|x-aspnetmvc-version|x-generator): .{0,100}?\d{1,5}\.\d{1,5}.{0,60})'
+    ignore-case: true
+evidence: '{{match}}'

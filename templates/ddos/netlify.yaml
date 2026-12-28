@@ -1,0 +1,13 @@
+id: netlify
+scan: ddos
+on: response
+group: protection
+name: Netlify
+match: any
+matchers:
+  - part: header.x-nf-request-id
+    exists: true
+  - part: header.server
+    regex: ['^Netlify']
+    ignore-case: true
+evidence: Responses pass through Netlify's network

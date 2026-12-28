@@ -1,0 +1,10 @@
+id: rate-limit-headers
+scan: ddos
+on: response
+group: rate-limit
+name: Rate limit headers
+matchers:
+  - part: headers
+    regex: ['^(?:ratelimit(?:-limit|-policy|-remaining|-reset)?|x-rate-?limit(?:-[a-z-]{1,30})?|retry-after): .{1,60}']
+    ignore-case: true
+evidence: '{{match}}'

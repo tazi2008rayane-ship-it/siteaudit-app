@@ -1,0 +1,12 @@
+id: cache-hit
+scan: ddos
+on: response
+group: cache-hit
+name: Answers from a cache
+matchers:
+  - part: headers
+    regex:
+      - '^(?:cf-cache-status|x-cache|x-cache-status|x-vercel-cache|x-proxy-cache|x-drupal-cache|x-sucuri-cache|cdn-cache|cache-status): .{0,200}?\b(?:hit|stale|revalidated)\b'
+      - '^age: [1-9]\d{0,9}$'
+    ignore-case: true
+evidence: '{{match}}'

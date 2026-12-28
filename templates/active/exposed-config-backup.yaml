@@ -1,0 +1,23 @@
+id: exposed-config-backup
+scan: active
+on: path
+name: Backup of a configuration file is public
+check: No configuration backup is public under a common name
+severity: critical
+confidence: confirmed
+why: >-
+  The server runs config.php, but it hands out a copy with another ending as plain text, including the database
+  password.
+fix: Delete the copy, stop editors from leaving backups on the server, and change the passwords in the file.
+reference: https://owasp.org/projects/web-security-testing-guide
+paths: [/wp-config.php.bak, /wp-config.php~, /config.php.bak, /web.config.bak]
+max-bytes: 65536
+matchers:
+  - part: status
+    is: 200
+  - part: body
+    regex: ['<\?php', '<configuration>']
+  - part: body
+    regex: ['(?<show>\b(?:DB_|DATABASE_|MYSQL_)?(?:PASSWORD|PASSWD|SECRET|AUTH_KEY)\b)', '(?<show>connectionString)']
+    ignore-case: true
+evidence: 'Settings found (values hidden): {{match}}'

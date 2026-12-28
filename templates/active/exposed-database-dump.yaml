@@ -1,0 +1,24 @@
+id: exposed-database-dump
+scan: active
+on: path
+name: Database dump is public
+check: No database dump is public under a common name
+severity: critical
+confidence: confirmed
+why: The file is a copy of the database. It can hold user accounts, password hashes and personal data.
+fix: Delete the file from the web server, treat the data as leaked, and reset the affected passwords.
+reference: https://owasp.org/projects/web-security-testing-guide
+paths: [/backup.sql, /dump.sql, /database.sql, /db.sql]
+headers:
+  Range: bytes=0-4095
+max-bytes: 4096
+matchers:
+  - part: status
+    in: [200, 206]
+  - part: html
+    is: false
+  - part: body
+    regex:
+      - '^-- (?:MySQL|MariaDB|PostgreSQL|phpMyAdmin|SQLite)[^\n]{0,60}'
+      - '^[ \t]*(?:CREATE TABLE|INSERT INTO|DROP TABLE) (?:IF (?:NOT )?EXISTS )?[`"\w.]{1,60}'
+evidence: 'The file starts like a database dump: {{match}}'

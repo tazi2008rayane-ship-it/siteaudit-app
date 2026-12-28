@@ -1,0 +1,15 @@
+id: hsts-short
+scan: passive
+on: page
+name: Strict-Transport-Security expires too soon
+check: Strict-Transport-Security lasts at least 180 days
+severity: low
+confidence: confirmed
+why: Browsers forget the rule after max-age seconds, so a short value leaves returning visitors unprotected.
+fix: Raise max-age to 31536000 (one year).
+reference: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Strict-Transport-Security
+needs: header.strict-transport-security
+matchers:
+  - part: hsts-max-age
+    below: 15552000
+evidence: 'Strict-Transport-Security: {{header.strict-transport-security}}'

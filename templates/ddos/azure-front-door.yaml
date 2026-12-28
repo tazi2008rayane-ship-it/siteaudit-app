@@ -1,0 +1,10 @@
+id: azure-front-door
+scan: ddos
+on: response
+group: protection
+name: Azure Front Door
+match: any
+matchers:
+  - part: header.x-azure-ref
+    exists: true
+evidence: Responses pass through Azure Front Door

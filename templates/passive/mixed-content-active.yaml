@@ -1,0 +1,18 @@
+id: mixed-content-active
+scan: passive
+on: resource
+name: Scripts or frames are loaded over HTTP
+check: Scripts, styles and frames are loaded over HTTPS
+severity: medium
+confidence: confirmed
+why: >-
+  A script or frame loaded without encryption can be replaced on the way and then controls the whole page.
+  Browsers block it, so that part of the site is also broken.
+fix: Load the file over https://, or host it on your own site.
+reference: https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Mixed_content
+matchers:
+  - part: mixed
+    is: true
+  - part: active
+    is: true
+evidence: 'The HTTPS page loads a {{tag}} from {{src}}'

@@ -1,0 +1,16 @@
+id: tls-legacy-version
+scan: passive
+on: tls-legacy
+name: Old TLS versions are still accepted
+check: TLS 1.0 and 1.1 are switched off
+severity: low
+confidence: confirmed
+why: >-
+  TLS 1.0 and 1.1 use outdated cryptography and were formally retired in 2021. Accepting them helps an attacker
+  who tries to weaken a connection, and it fails common compliance checks.
+fix: Allow only TLS 1.2 and TLS 1.3 on the web server, load balancer or CDN.
+reference: https://www.rfc-editor.org/info/rfc8996
+matchers:
+  - part: accepted
+    is: true
+evidence: 'A connection with {{protocol}} was accepted'
