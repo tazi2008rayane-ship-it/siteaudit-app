@@ -8,6 +8,9 @@ import type { ScanState } from "../src/scan/engine.ts";
 import { createToken, newSession } from "../src/verify.ts";
 import { CONFIG, startBlobs, Visitor } from "./helpers.ts";
 
+// Fails at once, without asking a DNS server, because no part of a hostname may be longer than 63 characters.
+const UNKNOWN_SITE = `https://${"a".repeat(64)}.invalid`;
+
 LIMITS.gapMs = 5; // The pace has its own test. Here it would only make every scan take half a minute.
 
 const PROOF = "/.well-known/siteaudit.txt";
@@ -87,7 +90,7 @@ describe("request checks", () => {
     }
   });
   it("explain a hostname that does not exist", async () => {
-    const { status, body } = await visitor.start("https://no-such-host.invalid");
+    const { status, body } = await visitor.start(UNKNOWN_SITE);
     assert.equal(status, 400);
     assert.match(body.error ?? "", /does not resolve/);
   });
@@ -125,7 +128,7 @@ describe("passive scan", () => {
     assert.match(text, /SITEAUDIT SECURITY REPORT/);
     const stranger = new Visitor(visitor.store);
     assert.equal((await stranger.send("GET", `/api/scans/${id}/report`)).status, 410);
-    await stranger.start("https://no-such-host.invalid");
+    await stranger.start(UNKNOWN_SITE);
     stranger.cookie = `__Host-siteaudit=${newSession()}`;
     assert.equal((await stranger.send("GET", `/api/scans/${id}/report`)).status, 410);
     assert.equal((await stranger.run(id)).status, 410);

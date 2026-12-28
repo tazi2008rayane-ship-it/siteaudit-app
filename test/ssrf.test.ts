@@ -250,6 +250,7 @@ describe("HTTP client", () => {
   });
   it("reports refused connections and unknown names", async () => {
     await assert.rejects(client().request("http://127.0.0.1:1/"), (error: RequestFailed) => error.code === "ECONNREFUSED");
-    await assert.rejects(client().request("http://does-not-exist.invalid/"), RequestFailed);
+    // A name with such a long part is refused without asking a DNS server.
+    await assert.rejects(client().request(`http://${"a".repeat(64)}.invalid/`), (error: RequestFailed) => error.code === "ENOTFOUND");
   });
 });
